@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <title>Kalkulator</title>
+    <script>
+    function oblicz() {
+      const a = parseFloat(document.getElementById('liczba1').value);
+      const b = parseFloat(document.getElementById('liczba2').value);
+      const operacja = document.getElementById('dzialanie').value;
+      let wynik;
+
+      if (isNaN(a) || isNaN(b)) {
+        wynik = "Podaj obie liczby.";
+      } else {
+        switch (operacja) {
+          case "dodaj":
+            wynik = a + b;
+            break;
+          case "odejmij":
+            wynik = a - b;
+            break;
+          case "mnoz":
+            wynik = a * b;
+            break;
+          case "dziel":
+            wynik = b !== 0 ? a / b : "Nie można dzielić przez zero.";
+            break;
+        }
+      }
+
+      document.getElementById("wynik").textContent = "Wynik: " + wynik;
+    }
+  </script>
+</head>
+<body style="background-color: white;">
+
+  <input type="number" id="liczba1">
+    <select id="dzialanie">
+    <option value="dodaj">Dodawanie</option>
+    <option value="odejmij">Odejmowanie</option>
+    <option value="mnoz">Mnożenie</option>
+    <option value="dziel">Dzielenie</option>
+  </select>
+  <input type="number" id="liczba2"><br>
+
+  <button onclick="oblicz()">Oblicz</button>
+
+  <div id="wynik"></div>
+
+</body>
+</html>
